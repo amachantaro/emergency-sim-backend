@@ -4,7 +4,7 @@ const cors = require('cors');
 const { GoogleGenerativeAI } = require('@google/generative-ai');
 
 const app = express();
-app.use(cors());
+const corsOptions = {\n  origin: 'https://medical-emergency-simulator-fronten.vercel.app',\n  optionsSuccessStatus: 200\n};\napp.use(cors(corsOptions));
 app.use(express.json());
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
